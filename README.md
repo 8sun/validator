@@ -55,3 +55,7 @@ const nick = new Validator(body.nick).isString().maxLength(20).nullable().assert
 ## Development
 
 `npm test`, `npm run lint`, `npm run build`.
+
+## Releasing
+
+Publishing is automated with npm Trusted Publishing: bump the version in `package.json`, merge to `main`, then create a GitHub Release with tag `vX.Y.Z`. The `Publish` workflow checks that the tag matches the version and publishes to npm.

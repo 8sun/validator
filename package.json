@@ -1,6 +1,6 @@
 {
   "name": "@8sun/validator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Simple, chainable data validator with failure reasons",
   "main": "lib/validator.js",
   "type": "module",
