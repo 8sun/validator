@@ -1,6 +1,6 @@
 {
   "name": "@8sun/validator",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Simple, chainable data validator with failure reasons",
   "main": "lib/validator.js",
   "type": "module",
@@ -25,6 +25,14 @@
     "typescript"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/8sun/validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/8sun/validator/issues"
+  },
+  "homepage": "https://github.com/8sun/validator#readme",
   "devDependencies": {
     "@types/node": "^20.5.7",
     "@typescript-eslint/eslint-plugin": "^6.4.1",
