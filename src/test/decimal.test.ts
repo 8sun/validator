@@ -40,3 +40,10 @@ test('Should correctly validate decimal when nullable', () => {
   assert.ok(new Validator(1.01).isDecimal().nullable().unsigned().check(), 'isDecimal.nullable returns false when 1.01')
   assert.ok(new Validator(null).isDecimal().nullable().unsigned().check(), 'isDecimal.nullable returns false when null')
 })
+
+test('Should handle exponent notation in maxSize', () => {
+  assert.ok(!new Validator(1e-7).isDecimal().maxSize(10, 2).check(), '1e-7 exceeds scale 2')
+  assert.ok(new Validator(1e-7).isDecimal().maxSize(10, 7).check(), '1e-7 fits scale 7')
+  assert.ok(!new Validator(1e21).isDecimal().maxSize(5, 2).check(), '1e21 exceeds precision 5')
+  assert.ok(!new Validator(1.5e-7).isDecimal().maxSize(10, 7).check(), '1.5e-7 exceeds scale 7')
+})

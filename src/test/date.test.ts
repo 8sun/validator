@@ -75,3 +75,23 @@ test('Should correctly validate date-time string when nullable', () => {
   assert.ok(new Validator('2022-12-12T12:00:00').isDateTimeString().nullable().check(), 'isDateTimeString.nullable returns true when date is correct')
   assert.ok(new Validator(null).isDateTimeString().nullable().check(), 'isDateTimeString.nullable returns false when null')
 })
+
+test('Should reject calendar-invalid dates', () => {
+  assert.ok(!new Validator(new Date('invalid')).isDate().check(), 'isDate returns true for Invalid Date')
+  assert.ok(!new Validator('2022-02-31').isDateString().check(), 'isDateString returns true for Feb 31')
+  assert.ok(!new Validator('2023-02-29').isDateString().check(), 'isDateString returns true for Feb 29 in non-leap year')
+  assert.ok(!new Validator('1900-02-29').isDateString().check(), 'isDateString returns true for Feb 29 1900')
+  assert.ok(!new Validator('2022-04-31').isDateString().check(), 'isDateString returns true for Apr 31')
+  assert.ok(!new Validator('2022-00-10').isDateString().check(), 'isDateString returns true for month 0')
+  assert.ok(!new Validator('2022-02-31T10:00:00Z').isDateTimeString().check(), 'isDateTimeString returns true for Feb 31')
+  assert.ok(!new Validator('2022-12-12T24:00:00Z').isDateTimeString().check(), 'isDateTimeString returns true for hour 24')
+  assert.ok(!new Validator('2022-12-12T00:00:00+25:00').isDateTimeString().check(), 'isDateTimeString returns true for bad offset')
+
+  assert.ok(new Validator('2024-02-29').isDateString().check(), 'isDateString returns false for leap day')
+  assert.ok(new Validator('2000-02-29').isDateString().check(), 'isDateString returns false for leap day 2000')
+})
+
+test('Should accept timezone offsets in date-time string', () => {
+  assert.ok(new Validator('2022-12-12T00:00:00+02:00').isDateTimeString().check(), 'offset without ms')
+  assert.ok(new Validator('2022-12-12T00:00:00.123-05:30').isDateTimeString().check(), 'offset with ms')
+})
