@@ -1,28 +1,31 @@
 {
   "name": "@8sun/validator",
-  "version": "0.1.0",
-  "description": "",
-  "directories": {
-    "lib": "lib"
-  },
+  "version": "0.2.1",
+  "description": "Simple, chainable data validator with failure reasons",
   "main": "lib/validator.js",
   "type": "module",
   "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.build.json",
     "lint": "eslint \"src/**/**.ts\"",
     "format": "prettier \"src/**/**.ts\" --write",
     "lint:fix": "eslint --fix \"src/**/**.ts\"",
-    "test": "node --test lib/test/**.test.js",
+    "test": "rm -rf .test-build && tsc --outDir .test-build && node --test .test-build/test/*.test.js",
     "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm test && npm run build",
     "prepare": "husky install"
   },
   "author": "Yevhen Blotskyi",
   "engines": {
     "node": ">=18.16.0"
   },
-  "keywords": [],
+  "keywords": [
+    "validator",
+    "validation",
+    "chain",
+    "typescript"
+  ],
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.2.0",
     "@types/node": "^20.5.7",
     "@typescript-eslint/eslint-plugin": "^6.4.1",
     "@typescript-eslint/parser": "^6.4.1",
@@ -33,11 +36,25 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^6.1.1",
     "husky": "^8.0.3",
-    "lint-staged": "^14.0.1",
-    "prettier": "^3.0.2"
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.0.2",
+    "typescript": "^5.2.0"
   },
   "lint-staged": {
-    "*.{ts}": "npm run lint",
-    "*.ts": "npm run format"
-  }
+    "*.ts": [
+      "eslint",
+      "prettier --write"
+    ]
+  },
+  "types": "lib/validator.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/validator.d.ts",
+      "import": "./lib/validator.js"
+    },
+    "./lib/*": "./lib/*"
+  },
+  "files": [
+    "lib"
+  ]
 }

@@ -1,31 +1,25 @@
 import TypeValidator from '../typeValidator.js'
 
-export default class IntegerValidator extends TypeValidator {
+export default class IntegerValidator<N = never> extends TypeValidator<number | N> {
   declare value: number
 
-  inRange(from: number, to: number): IntegerValidator {
-    if (!this.isValid) return this
-    this.isValid = this.value >= from && this.value <= to
-    return this
+  nullable(): IntegerValidator<N | null> {
+    return super.nullable() as unknown as IntegerValidator<N | null>
   }
 
-  notZero(): IntegerValidator {
-    if (!this.isValid) return this
-    this.isValid = this.value !== 0
-    return this
+  optional(): IntegerValidator<N | undefined> {
+    return super.optional() as unknown as IntegerValidator<N | undefined>
   }
 
-  unsigned(): IntegerValidator {
-    if (!this.isValid) return this
-    this.isValid = this.value >= 0
-    return this
+  inRange(from: number, to: number): this {
+    return this.rule('inRange', () => this.value >= from && this.value <= to, `must be between ${from} and ${to}`, [from, to])
   }
 
-  nullable() {
-    if (this.value === null) {
-      this.isValid = true
-      return this
-    }
-    return this
+  notZero(): this {
+    return this.rule('notZero', () => this.value !== 0, 'must not be zero')
+  }
+
+  unsigned(): this {
+    return this.rule('unsigned', () => this.value >= 0, 'must not be negative')
   }
 }
