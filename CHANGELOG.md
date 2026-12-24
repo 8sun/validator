@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Add `repository`, `bugs` and `homepage` to `package.json` (required for npm provenance / Trusted Publishing).
+
 ## 0.2.1
 
 - Releases are published to npm automatically from GitHub Releases (Trusted Publishing).
