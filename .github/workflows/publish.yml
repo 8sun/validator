@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing (OIDC)
 
 jobs:
   publish:
@@ -25,10 +25,9 @@ jobs:
             echo "Tag ${{ github.event.release.tag_name }} does not match package.json version v$VERSION"
             exit 1
           fi
+      - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run type-check
       - run: npm test
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
