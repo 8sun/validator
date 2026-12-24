@@ -46,3 +46,8 @@ test('Should correctly validate integer when nullable', () => {
   assert.ok(new Validator(1).isInt().nullable().unsigned().check(), 'isInt.nullable returns false when 1')
   assert.ok(new Validator(null).isInt().nullable().unsigned().check(), 'isInt.nullable returns false when null')
 })
+
+test('Should reject unsafe integers', () => {
+  assert.ok(!new Validator(2 ** 60).isInt().check(), 'isInt returns true for unsafe integer')
+  assert.ok(new Validator(Number.MAX_SAFE_INTEGER).isInt().check(), 'isInt returns false for MAX_SAFE_INTEGER')
+})
